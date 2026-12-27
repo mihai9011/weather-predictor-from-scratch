@@ -76,7 +76,7 @@ THE NEURAL NETWORKS ARCHITECTURE
 
 HOW TO TEST IT YOURSELF
 
- - create and activate a virtual environmnent and install the packages listed in the .requirements.txt file 
+ - create and activate a virtual environmnent and install the packages listed in the requirements.txt file 
 
  - run main.py
 
