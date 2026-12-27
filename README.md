@@ -30,7 +30,7 @@ DATASET
 
 PROCESSED DATASET
 
-- we use the Z-score normalization,keeping track of the medians and the standard deviations
+- we use the Z-score normalization,keeping track of the means and the standard deviations
 
 - we average out each day from the 29 seperate entries of the meteorological stations
 
@@ -53,23 +53,24 @@ THE NEURAL NETWORKS ARCHITECTURE
     TMIN- smallest temp
     month OHE- a array of 12 integers, all 0, except one, the non-zero elements index being the month
 
-- it features 3 total layer, one of them being hidden, the layers are structured as follows:
+  
+- it features 3 learnable layers (2 hidden layers and 1 output layer), taking the input matrix as A^[0], structured as follows:
 
-first layer: input layer
-    - A^[0] size of matrix: 64 lines by 224 columns (224 being 14 days multiplied by 16 features of a entry)
+  input layer - A^[0] size of matrix: 64 rows by 224 columns (224 being 14 days multiplied by 16 features of an entry)
 
-second layer: hidden layer
-    - A^[1] size of matrix: 224 lines by 32 columns, containing 32 neurons with 224 parameters
+  first hidden layer - A^[1] size of matrix: 64 rows by 64 columns, containing 64 neurons with 224 weights and 1 bias each (225 parameters)
 
-third layer: output layer
-    - A^[2] size of matrix: 64 lines by 3 columns, having 3 fields directly mapping to the predicted TAVG, TMAX and TMIN 
+  second hidden layer - A^[2] size of matrix: 64 rows by 32 columns, containing 32 neurons with 64 weights and 1 bias each (65 parameters)
 
-    - the mapping of the predictions to the entries in the input layer:
+  output layer - A^[3] size of matrix: 64 rows by 3 columns, containing 3 neurons with 32 weights and 1 bias each (33 parameters), directly mapping to the predicted TAVG, TMAX and TMIN
 
-            first line -> predictions for 14 + 1 th day
-            second line -> predictions for 14 + 2 th day
-            ...
-            64th line -> predictions for 14 + 64 th day
+
+- the mapping of the predictions to the entries in the input layer:
+
+      first line -> predictions for day 15 (14 + 1)
+      second line -> predictions for day 16 (14 + 2)
+      ...
+      64th line -> predictions for day 78 (14 + 64)
 
 
 
