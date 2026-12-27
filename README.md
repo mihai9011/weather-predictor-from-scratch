@@ -4,8 +4,7 @@ Weather predicting neural network
 
 PURPOSE OF THIS PROJECT
 
-- by choosing a very documented, yet highly unstable and volatile event, we can test the limits of the classic linear regression
- based neural network.
+- by choosing a very documented, yet highly unstable and volatile event, we can test the limits of a standard feedforward neural network on a time-series regression task.
 
 - weather fluctuations are inevitable an the climate is one of the most documented phenomena in the world,that`s why I find it 
  appropriate to center my project around it.
